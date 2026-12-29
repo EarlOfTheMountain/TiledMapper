@@ -9,7 +9,9 @@ A free, MIT-licensed tilemap generator that makes tiles that actually connect. N
 - **Map target:** Tiled first. Godot, Unity and others after.
 - **Projection:** orthogonal until it is solid, then isometric.
 - **Tile sizes:** powers of two (16x16, 32x32, ...).
-- **Tile set:** not the 47-tile blob by default, since many of its tiles are rarely needed. The layout will follow the maintainer's example.
+- **Tile set:** corner sets (Tiled terrain sets), not the 47-tile blob. All 16 combinations per pair, diagonals included, with no repeated tiles. See docs/LAYOUT.md.
+- **Pairs:** every pair of terrains can transition; the user chooses which ones to generate.
+- **Sheet size:** power-of-two width and height. Leftover space can later hold ornaments.
 - **Goal:** real terrain transitions first, ornaments afterwards.
 
 ## Terrains
@@ -35,7 +37,5 @@ Dirt, grass, path stone, water.
 
 ## Open questions
 
-- Which tile layout? (waiting on the example)
-- Where three or more terrains meet at one point, do we generate tiles for it or make it a mapping rule?
+- Is a shared solid area enough where three or more terrains would meet? The current core assumes so.
 - Where does the art come from: generated textures, textures the user paints, or both?
-- Repository host (GitHub or GitLab) and project name.
